@@ -1,0 +1,10 @@
+assets/
+bin/
+.direnv/
+*.o
+*.a
+*.so
+*.wam
+*.ma
+*.s
+*.log
