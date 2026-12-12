@@ -9,7 +9,7 @@ export PATH := $(GPROLOG_PREFIX)/bin:$(PATH)
 TARGET          := bin/task1
 SRCS            := src/family.pl src/kinship.pl src/main.pl
 
-.PHONY: all build-gprolog fetch-data compile run test clean distclean
+.PHONY: all build-gprolog fetch-data compile run test audit clean distclean
 
 all: build-gprolog fetch-data compile
 
@@ -30,6 +30,11 @@ run: all
 
 test: all
 	diff -u tests/expected.txt <(./$(TARGET))
+
+audit: compile
+	mkdir -p bin
+	$(GPLC) -o bin/audit tests/audit.pl src/family.pl src/kinship.pl
+	./bin/audit
 
 clean:
 	rm -rf bin

@@ -121,74 +121,127 @@ descendant(X, Y) :-
 	ancestor(Y, X).
 
 % Свойство.
+% Во всех правилах проверяется пол не только субъекта, но и адресата:
+% spouse/2 симметричен, поэтому без этого zolovka/2 выводит сестру жены,
+% а dever/2 — брата жены.
 
 svekor(S, N) :-
 	man(S),
+	woman(N),
 	parent(S, H),
-	spouse(H, N).
+	spouse(H, N),
+	man(H).
 
 svekrov(S, N) :-
 	woman(S),
+	woman(N),
 	parent(S, H),
-	spouse(H, N).
+	spouse(H, N),
+	man(H).
 
 test(T, Z) :-
 	man(T),
+	man(Z),
 	parent(T, W),
-	spouse(Z, W).
+	spouse(Z, W),
+	woman(W).
 
 teshcha(T, Z) :-
 	woman(T),
+	man(Z),
 	parent(T, W),
-	spouse(Z, W).
+	spouse(Z, W),
+	woman(W).
 
 zjat(Z, T) :-
 	man(Z),
 	spouse(Z, D),
+	woman(D),
 	parent(T, D).
 
 snoha(S, P) :-
 	woman(S),
 	spouse(S, Son),
+	man(Son),
 	parent(P, Son).
 
 dever(D, N) :-
 	man(D),
+	woman(N),
 	sibling(D, H),
-	spouse(H, N).
+	spouse(H, N),
+	man(H).
 
 shurin(S, W) :-
 	man(S),
+	man(W),
 	sibling(S, Wife),
-	spouse(W, Wife).
+	spouse(W, Wife),
+	woman(Wife).
 
 zolovka(Z, N) :-
 	woman(Z),
+	woman(N),
 	sibling(Z, H),
-	spouse(H, N).
+	spouse(H, N),
+	man(H).
 
 svoyachenitsa(S, W) :-
 	woman(S),
+	man(W),
 	sibling(S, Wife),
-	spouse(W, Wife).
+	spouse(W, Wife),
+	woman(Wife).
 
 % Свояки — мужья сестёр.
 svoyak(S, M) :-
 	man(S),
+	man(M),
 	spouse(S, W1),
 	spouse(M, W2),
+	woman(W1),
+	woman(W2),
 	sibling(W1, W2),
 	W1 \= W2.
 
-% Сваты — родители супругов по отношению друг к другу.
+% Сваты — отцы супругов по отношению друг к другу.
 svat(S, P) :-
 	man(S),
+	man(P),
 	parent(S, C),
 	spouse(C, SP),
 	parent(P, SP).
 
 svatya(S, P) :-
 	woman(S),
+	woman(P),
 	parent(S, C),
 	spouse(C, SP),
 	parent(P, SP).
+
+% Невестка — жена брата; жена сына для его матери;
+% жена одного брата по отношению к жене другого.
+nevestka(W, S) :-
+	woman(W),
+	spouse(W, B),
+	man(B),
+	sibling(B, S),
+	W \= S.
+
+nevestka(W, M) :-
+	woman(W),
+	spouse(W, Son),
+	man(Son),
+	mother(M, Son),
+	W \= M.
+
+nevestka(W1, W2) :-
+	woman(W1),
+	woman(W2),
+	spouse(W1, B1),
+	spouse(W2, B2),
+	man(B1),
+	man(B2),
+	sibling(B1, B2),
+	B1 \= B2,
+	W1 \= W2.
